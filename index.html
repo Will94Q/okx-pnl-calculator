@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OKX 損益計算機 | Crypto P&L Calculator</title>
+  <meta name="description" content="計算在 OKX 用 USDT 買賣虛擬貨幣，扣除手續費後每一筆交易實際賺賠多少。">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img src="favicon.svg" alt="logo" class="brand-logo" width="40" height="40">
+      <div class="brand-text">
+        <h1>OKX 損益計算機</h1>
+        <p class="brand-sub">Crypto Trade P&amp;L Calculator</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 輸入區 -->
+    <section class="card input-card" aria-labelledby="input-title">
+      <h2 id="input-title">交易資訊 <span class="en">Trade Inputs</span></h2>
+
+      <form id="calc-form" novalidate>
+        <div class="field">
+          <label for="coin">幣種 <span class="en">Coin</span></label>
+          <input type="text" id="coin" placeholder="BTC、PENGU…" autocomplete="off" value="BTC">
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="buyPrice">買入價格 (USDT) <span class="en">Buy price</span></label>
+            <input type="number" id="buyPrice" inputmode="decimal" step="any" min="0" placeholder="60000">
+          </div>
+          <div class="field">
+            <label for="sellPrice">賣出價格 (USDT) <span class="en">Sell price</span></label>
+            <input type="number" id="sellPrice" inputmode="decimal" step="any" min="0" placeholder="65000">
+          </div>
+        </div>
+
+        <!-- 數量 / 本金 切換 -->
+        <div class="toggle" role="tablist" aria-label="輸入方式">
+          <button type="button" class="toggle-btn active" data-mode="qty" role="tab" aria-selected="true">以數量</button>
+          <button type="button" class="toggle-btn" data-mode="cost" role="tab" aria-selected="false">以投入 USDT</button>
+        </div>
+
+        <div class="field" id="qty-field">
+          <label for="qty">買入數量 <span class="en">Quantity</span></label>
+          <input type="number" id="qty" inputmode="decimal" step="any" min="0" placeholder="0.1">
+        </div>
+
+        <div class="field hidden" id="cost-field">
+          <label for="cost">投入本金 (USDT) <span class="en">USDT spent</span></label>
+          <input type="number" id="cost" inputmode="decimal" step="any" min="0" placeholder="6000">
+          <p class="hint">數量會用「本金 ÷ 買入價」自動換算。</p>
+        </div>
+
+        <div class="field">
+          <label for="fee">手續費率 (%) <span class="en">Fee</span></label>
+          <input type="number" id="fee" inputmode="decimal" step="any" min="0" value="0.1">
+          <p class="hint">OKX 現貨一般用戶：Taker 0.1%、Maker 0.08%。VIP／用 OKB 折抵可自行調低。買入與賣出各收一次。</p>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">計算</button>
+          <button type="button" class="btn btn-ghost" id="add-record" disabled>加入紀錄</button>
+          <button type="reset" class="btn btn-ghost" id="reset-btn">清空</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 結果區 -->
+    <section class="card result-card" aria-labelledby="result-title">
+      <h2 id="result-title">試算結果 <span class="en">Result</span></h2>
+
+      <div class="result-empty" id="result-empty">輸入資料後按「計算」，這裡會顯示淨損益。</div>
+
+      <div class="result-body hidden" id="result-body">
+        <div class="pnl-box" id="pnl-box">
+          <span class="pnl-label">淨損益 Net P&amp;L (USDT)</span>
+          <span class="pnl-value" id="pnl-value">—</span>
+          <span class="pnl-roi" id="pnl-roi">—</span>
+        </div>
+        <dl class="breakdown">
+          <div><dt>買入金額</dt><dd id="r-buy">—</dd></div>
+          <div><dt>買入手續費</dt><dd id="r-buyfee">—</dd></div>
+          <div><dt>總成本</dt><dd id="r-cost">—</dd></div>
+          <div><dt>賣出金額</dt><dd id="r-sell">—</dd></div>
+          <div><dt>賣出手續費</dt><dd id="r-sellfee">—</dd></div>
+          <div><dt>賣出淨額</dt><dd id="r-net">—</dd></div>
+          <div class="span2"><dt>總手續費</dt><dd id="r-totalfee">—</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- 歷史紀錄 -->
+  <section class="card history-card" aria-labelledby="history-title">
+    <div class="history-head">
+      <h2 id="history-title">歷史紀錄 <span class="en">History</span></h2>
+      <div class="history-summary">
+        <span class="summary-item">筆數 <strong id="sum-count">0</strong></span>
+        <span class="summary-item">累計淨損益 <strong id="sum-pnl" class="mono">0.00</strong> USDT</span>
+        <button type="button" class="btn btn-danger" id="clear-all">清空全部</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table id="history-table">
+        <thead>
+          <tr>
+            <th>日期</th><th>幣種</th><th>買入價</th><th>賣出價</th><th>數量</th>
+            <th>費率</th><th>淨損益</th><th>報酬率</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+      <p class="history-empty" id="history-empty">尚無紀錄。試算後按「加入紀錄」即可存下（僅存在本機瀏覽器）。</p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>資料僅存於你的瀏覽器（localStorage），不會上傳。手續費率請以你 OKX 帳戶實際等級為準。</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

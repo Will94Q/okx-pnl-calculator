@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="OKX 損益計算機">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1f3a"/>
+      <stop offset="1" stop-color="#0e3b4a"/>
+    </linearGradient>
+    <linearGradient id="up" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#16c784"/>
+      <stop offset="1" stop-color="#4fe3c1"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#bg)"/>
+  <!-- rising candlesticks -->
+  <g stroke="url(#up)" stroke-linecap="round">
+    <line x1="17" y1="40" x2="17" y2="52" stroke-width="3"/>
+    <rect x="13.5" y="40" width="7" height="9" rx="2" fill="url(#up)" stroke="none"/>
+    <line x1="17" y1="34" x2="17" y2="40" stroke-width="3"/>
+
+    <line x1="32" y1="22" x2="32" y2="30" stroke-width="3"/>
+    <rect x="28.5" y="30" width="7" height="14" rx="2" fill="url(#up)" stroke="none"/>
+    <line x1="32" y1="44" x2="32" y2="50" stroke-width="3"/>
+  </g>
+  <!-- coin with $ -->
+  <circle cx="46" cy="24" r="11" fill="url(#up)"/>
+  <text x="46" y="29" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#0b1f3a">$</text>
+  <!-- upward arrow -->
+  <path d="M12 48 L28 32 L38 40 L52 20" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+  <path d="M45 20 L52 20 L52 27" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+</svg>
